@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     strategy:
       fail-fast: false
       matrix: 
@@ -37,7 +37,7 @@ jobs:
               echo "Testing $(basename ${{ matrix.base_image }}) image"
               uname -a
               lsblk
-              echo "${loopdev}"
+              env
               touch /photon-image-modifier-was-here
               ls /
 
@@ -52,6 +52,7 @@ jobs:
               echo "Testing file access to ${{ steps.test_download_image.outputs.image }} image"
               uname -a
               lsblk
+              env
               touch /photon-image-modifier-file-was-here
               ls /
 
